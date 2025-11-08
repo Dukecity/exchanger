@@ -18,6 +18,7 @@ use Exchanger\ExchangeRateQuery;
 use Exchanger\HistoricalExchangeRateQuery;
 use Exchanger\CurrencyPair;
 use Exchanger\Service\Fixer;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * @author Pascal Hofmann <mail@pascalhofmann.de>
@@ -27,6 +28,7 @@ class FixerTest extends ServiceTestCase
     /**
      * @test
      */
+    #[Test]
     public function it_does_not_support_all_queries()
     {
         $service = new Fixer($this->createMock('Http\Client\HttpClient'), null, ['access_key' => 'x']);

@@ -127,11 +127,11 @@ class CurrencyConverterTest extends TestCase
      *
      * @param string $url        The url
      * @param string $content    The body content
-     * @param int    $statusCode HTTP status code
+     * @param int $statusCode HTTP status code
      *
      * @return HttpClient
      */
-    protected function getHttpAdapterMock($url, $content, $statusCode = 200)
+    protected function getHttpAdapterMock(string $url, string $content, int $statusCode = 200): HttpClient
     {
         $response = $this->getResponse($content, $statusCode);
 
@@ -149,11 +149,11 @@ class CurrencyConverterTest extends TestCase
      * Create a mocked Response.
      *
      * @param string $content    The body content
-     * @param int    $statusCode HTTP status code
+     * @param int $statusCode HTTP status code
      *
      * @return \Psr\Http\Message\ResponseInterface
      */
-    private function getResponse($content, $statusCode)
+    private function getResponse(string $content, int $statusCode): ResponseInterface
     {
         $body = $this->createMock(StreamInterface::class);
         $body

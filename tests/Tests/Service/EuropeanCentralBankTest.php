@@ -69,7 +69,7 @@ class EuropeanCentralBankTest extends ServiceTestCase
     /**
      * @todo fragile
      */
-    public function it_fetches_a_historical_rate_within_90_days_back()
+    public function it_fetches_a_historical_rate_within_90_days_back(): void
     {
         $url = 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml';
         $content = file_get_contents(__DIR__.'/../../Fixtures/Service/EuropeanCentralBank/historical-90d.xml');

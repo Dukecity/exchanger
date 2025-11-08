@@ -22,29 +22,21 @@ interface ExchangeRate
 {
     /**
      * Gets the rate value.
-     *
-     * @return float
      */
     public function getValue(): float;
 
     /**
      * Gets the date at which this rate was calculated.
-     *
-     * @return \DateTimeInterface
      */
     public function getDate(): \DateTimeInterface;
 
     /**
      * Gets the name of the provider that returned this rate.
-     *
-     * @return string
      */
     public function getProviderName(): string;
 
     /**
      * Gets the currency pair.
-     *
-     * @return CurrencyPair
      */
     public function getCurrencyPair(): CurrencyPair;
 }

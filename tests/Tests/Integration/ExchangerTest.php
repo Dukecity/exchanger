@@ -25,7 +25,7 @@ use PHPUnit\Framework\TestCase;
 
 class ExchangerTest extends TestCase
 {
-    private $fixerAccessKey;
+    private string|array|false $fixerAccessKey;
 
     protected function setUp(): void
     {
@@ -46,7 +46,7 @@ class ExchangerTest extends TestCase
         });
     }
 
-    private function cacheTest(callable $provideQuery)
+    private function cacheTest(callable $provideQuery): void
     {
         if (!$this->fixerAccessKey) {
             $this->markTestSkipped('FIXER.IO ACCESS KEY IS NOT SET. SKIPPING THE CACHE INTEGRATION TEST');
@@ -64,17 +64,16 @@ class ExchangerTest extends TestCase
         $thirdRate = $this->createCachedExchanger()->getExchangeRate(\call_user_func($provideQuery));
         $thirdEnd = microtime(true) - $thirdStart;
 
-        $this->assertEquals($firstRate, $secondRate, $thirdRate);
+        $this->assertEquals($firstRate, $secondRate);
+        $this->assertEquals($secondRate, $thirdRate);
         $this->assertLessThan(100 * $firstEnd, $secondEnd);
         $this->assertLessThan(100 * $firstEnd, $thirdEnd);
     }
 
     /**
      * Creates the file cache item pool.
-     *
-     * @return FilesystemCachePool
      */
-    private function createFileCacheItemPool()
+    private function createFileCacheItemPool(): FilesystemCachePool
     {
         $filesystemAdapter = new Local(sys_get_temp_dir().'/exchanger-tests');
         $filesystem = new Filesystem($filesystemAdapter);
@@ -84,14 +83,7 @@ class ExchangerTest extends TestCase
         return new FilesystemCachePool($filesystem);
     }
 
-    /**
-     * Creates a cached exchanger.
-     *
-     * @param int $ttl
-     *
-     * @return Exchanger
-     */
-    private function createCachedExchanger($ttl = 3600)
+    private function createCachedExchanger(int $ttl = 3600): Exchanger
     {
         return new Exchanger(
             new Fixer(null, null, ['access_key' => $this->fixerAccessKey]),
@@ -102,12 +94,8 @@ class ExchangerTest extends TestCase
 
     /**
      * Creates an historical exchange rate query.
-     *
-     * @param string $date
-     *
-     * @return HistoricalExchangeRateQuery
      */
-    private function createHistoricalExchangeRateQuery($date = 'yesterday')
+    private function createHistoricalExchangeRateQuery(string $date = 'yesterday'): HistoricalExchangeRateQuery
     {
         return new HistoricalExchangeRateQuery(
             CurrencyPair::createFromString('EUR/USD'),
@@ -116,12 +104,7 @@ class ExchangerTest extends TestCase
         );
     }
 
-    /**
-     * Creates an exchange rate query.
-     *
-     * @return ExchangeRateQuery
-     */
-    private function createExchangeRateQuery()
+    private function createExchangeRateQuery(): ExchangeRateQuery
     {
         return new ExchangeRateQuery(CurrencyPair::createFromString('EUR/GBP'));
     }

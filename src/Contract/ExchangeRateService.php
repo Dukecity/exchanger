@@ -22,17 +22,11 @@ interface ExchangeRateService extends ExchangeRateProvider
 {
     /**
      * Tells if the service supports the exchange rate query.
-     *
-     * @param ExchangeRateQuery $exchangeQuery
-     *
-     * @return bool
      */
     public function supportQuery(ExchangeRateQuery $exchangeQuery): bool;
 
     /**
      * Gets the name of the exchange rate service.
-     *
-     * @return string
      */
     public function getName(): string;
 }

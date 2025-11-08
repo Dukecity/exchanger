@@ -24,7 +24,7 @@ abstract class ServiceTestCase extends TestCase
      *
      * @return \Psr\Http\Message\ResponseInterface
      */
-    private function getResponse($content)
+    private function getResponse(string $content): \Psr\Http\Message\ResponseInterface
     {
         $body = $this->createMock('Psr\Http\Message\StreamInterface');
         $body
@@ -49,7 +49,7 @@ abstract class ServiceTestCase extends TestCase
      *
      * @return \Http\Client\HttpClient
      */
-    protected function getHttpAdapterMock($url, $content)
+    protected function getHttpAdapterMock(string $url, string $content): \Http\Client\HttpClient
     {
         $response = $this->getResponse($content);
 

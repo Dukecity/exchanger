@@ -25,9 +25,9 @@ use Exchanger\Service\BulgarianNationalBank;
  */
 class BulgarianNationalBankTest extends ServiceTestCase
 {
-    protected static $url;
+    protected static string $url;
 
-    protected static $historicalUrl;
+    protected static string $historicalUrl;
 
     public static function setUpBeforeClass(): void
     {

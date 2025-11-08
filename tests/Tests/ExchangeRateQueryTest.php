@@ -15,6 +15,7 @@ namespace Exchanger\Tests;
 
 use Exchanger\ExchangeRateQuery;
 use Exchanger\CurrencyPair;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class ExchangeRateQueryTest extends TestCase
@@ -22,6 +23,7 @@ class ExchangeRateQueryTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_serializes()
     {
         $firstQuery = new ExchangeRateQuery(CurrencyPair::createFromString('EUR/USD'));

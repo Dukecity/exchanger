@@ -24,22 +24,22 @@ class CentralBankOfRepublicTurkeyTest extends ServiceTestCase
     /**
      * @var string URL of CBRT exchange rates
      */
-    protected static $url;
+    protected static string $url;
 
     /**
      * @var string content of CBRT exchange rates
      */
-    protected static $content;
+    protected static string|false $content;
 
     /**
      * @var string URL of CBRT historical exchange rates
      */
-    protected static $historicalUrl;
+    protected static string $historicalUrl;
 
     /**
      * @var string content of CBRT historical exchange rates
      */
-    protected static $historicalContent;
+    protected static string|false $historicalContent;
 
     /**
      * Set up variables before TestCase is being initialized.
@@ -66,7 +66,7 @@ class CentralBankOfRepublicTurkeyTest extends ServiceTestCase
      *
      * @return CentralBankOfRepublicTurkey
      */
-    protected function createService()
+    protected function createService(): CentralBankOfRepublicTurkey
     {
         return new CentralBankOfRepublicTurkey($this->getHttpAdapterMock(self::$url, self::$content));
     }
@@ -76,7 +76,7 @@ class CentralBankOfRepublicTurkeyTest extends ServiceTestCase
      *
      * @return CentralBankOfRepublicTurkey
      */
-    protected function createServiceForHistoricalRates()
+    protected function createServiceForHistoricalRates(): CentralBankOfRepublicTurkey
     {
         return new CentralBankOfRepublicTurkey($this->getHttpAdapterMock(self::$historicalUrl, self::$historicalContent));
     }

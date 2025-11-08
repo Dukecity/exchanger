@@ -20,31 +20,11 @@ namespace Exchanger\Contract;
  */
 interface CurrencyPair
 {
-    /**
-     * Gets the base currency.
-     *
-     * @return string
-     */
     public function getBaseCurrency(): string;
 
-    /**
-     * Gets the quote currency.
-     *
-     * @return string
-     */
     public function getQuoteCurrency(): string;
 
-    /**
-     * Checks if the pair is identical.
-     *
-     * @return bool
-     */
     public function isIdentical(): bool;
 
-    /**
-     * Returns a string representation of the pair.
-     *
-     * @return string
-     */
     public function __toString(): string;
 }

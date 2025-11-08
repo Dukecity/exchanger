@@ -18,12 +18,14 @@ use Exchanger\HistoricalExchangeRateQuery;
 use Exchanger\CurrencyPair;
 use Exchanger\ExchangeRateQuery;
 use Exchanger\Service\FastForex;
+use PHPUnit\Framework\Attributes\Test;
 
 class FastForexTest extends ServiceTestCase
 {
     /**
      * @test
      */
+    #[Test]
     public function it_does_not_support_all_queries()
     {
         $service = new FastForex($this->createMock('Http\Client\HttpClient'), null, ['api_key' => 'secret']);

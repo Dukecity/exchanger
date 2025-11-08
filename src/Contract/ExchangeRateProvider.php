@@ -20,12 +20,5 @@ namespace Exchanger\Contract;
  */
 interface ExchangeRateProvider
 {
-    /**
-     * Gets the exchange rate.
-     *
-     * @param ExchangeRateQuery $exchangeQuery
-     *
-     * @return ExchangeRate
-     */
     public function getExchangeRate(ExchangeRateQuery $exchangeQuery): ExchangeRate;
 }

@@ -20,10 +20,5 @@ namespace Exchanger\Contract;
  */
 interface HistoricalExchangeRateQuery extends ExchangeRateQuery
 {
-    /**
-     * Gets the date.
-     *
-     * @return \DateTimeInterface
-     */
     public function getDate(): \DateTimeInterface;
 }

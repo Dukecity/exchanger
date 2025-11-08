@@ -18,12 +18,14 @@ use Exchanger\HistoricalExchangeRateQuery;
 use Exchanger\CurrencyPair;
 use Exchanger\ExchangeRateQuery;
 use Exchanger\Service\CurrencyDataFeed;
+use PHPUnit\Framework\Attributes\Test;
 
 class CurrencyDataFeedTest extends ServiceTestCase
 {
     /**
      * @test
      */
+    #[Test]
     public function it_does_not_support_all_queries()
     {
         $service = new CurrencyDataFeed($this->createMock('Http\Client\HttpClient'), null, ['api_key' => 'secret']);
@@ -35,6 +37,7 @@ class CurrencyDataFeedTest extends ServiceTestCase
     /**
      * @test
      */
+    #[Test]
     public function it_throws_an_exception_when_rate_not_supported()
     {
         $this->expectException(Exception::class);
@@ -48,6 +51,7 @@ class CurrencyDataFeedTest extends ServiceTestCase
     /**
      * @test
      */
+    #[Test]
     public function it_fetches_a_rate()
     {
         $pair = CurrencyPair::createFromString('EUR/USD');
@@ -66,6 +70,7 @@ class CurrencyDataFeedTest extends ServiceTestCase
     /**
      * @test
      */
+    #[Test]
     public function it_has_a_name()
     {
         $service = new CurrencyDataFeed($this->createMock('Http\Client\HttpClient'), null, ['api_key' => 'secret']);

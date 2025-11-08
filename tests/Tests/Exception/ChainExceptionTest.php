@@ -24,17 +24,17 @@ class ChainExceptionTest extends TestCase
     /**
      * @var ChainException
      */
-    private $chainException;
+    private ChainException $chainException;
 
     /**
      * @var \Exception
      */
-    private $exception1;
+    private \Exception $exception1;
 
     /**
      * @var \Exception
      */
-    private $exception2;
+    private \Exception $exception2;
 
     protected function setUp(): void
     {

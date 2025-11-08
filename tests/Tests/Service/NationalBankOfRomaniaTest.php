@@ -20,15 +20,16 @@ use Exchanger\HistoricalExchangeRateQuery;
 use Exchanger\CurrencyPair;
 use Exchanger\Service\NationalBankOfRomania;
 use Http\Client\HttpClient;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class NationalBankOfRomaniaTest extends ServiceTestCase
 {
     /**
      * @test
-     * @dataProvider getSupportedCurrencies
      *
      * @param string $currency
      */
+    #[DataProvider('getSupportedCurrencies')]
     public function it_does_not_support_all_queries(string $currency): void
     {
         $service = new NationalBankOfRomania($this->createMock(HttpClient::class));
@@ -156,7 +157,7 @@ class NationalBankOfRomaniaTest extends ServiceTestCase
         $this->assertSame('national_bank_of_romania', $service->getName());
     }
 
-    public function getSupportedCurrencies(): array
+    public static function getSupportedCurrencies(): array
     {
         return [
             ['AED'],

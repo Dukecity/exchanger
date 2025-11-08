@@ -22,16 +22,16 @@ use Exchanger\Service\CentralBankOfRepublicUzbekistan;
 class CentralBankOfRepublicUzbekistanTest extends ServiceTestCase
 {
     /** @var string $url */
-    protected static $url;
+    protected static string $url;
 
     /** @var string $content */
-    protected static $content;
+    protected static string|false $content;
 
     /** @var string $historicalUrl */
-    protected static $historicalUrl;
+    protected static string $historicalUrl;
 
     /** @var string $historicalContent */
-    protected static $historicalContent;
+    protected static string|false $historicalContent;
 
     /**
      * Set up variables before TestCase is being initialized.
@@ -58,7 +58,7 @@ class CentralBankOfRepublicUzbekistanTest extends ServiceTestCase
     /**
      * Create bank service.
      */
-    protected function createService()
+    protected function createService(): CentralBankOfRepublicUzbekistan
     {
         return new CentralBankOfRepublicUzbekistan($this->getHttpAdapterMock(self::$url, self::$content));
     }
@@ -66,7 +66,7 @@ class CentralBankOfRepublicUzbekistanTest extends ServiceTestCase
     /**
      * Create bank service for historical rates.
      */
-    protected function createServiceForHistoricalRates()
+    protected function createServiceForHistoricalRates(): CentralBankOfRepublicUzbekistan
     {
         return new CentralBankOfRepublicUzbekistan($this->getHttpAdapterMock(self::$historicalUrl, self::$historicalContent));
     }

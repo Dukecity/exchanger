@@ -50,8 +50,8 @@ class HttpServiceTest extends TestCase
      */
     public function initialize_with_null_as_client()
     {
-        $this->expectException(\Http\Discovery\Exception\NotFoundException::class);
-        $this->expectExceptionMessage('No HTTPlug clients found. Make sure to install a package providing "php-http/client-implementation"');
+        $this->expectNotToPerformAssertions();
+        // if null is passed a new instance HttpClient is generated in the HttpService.
         $this->createAnonymousClass(null);
     }
 
@@ -66,7 +66,7 @@ class HttpServiceTest extends TestCase
         $this->createAnonymousClass($httpClient);
     }
 
-    private function createAnonymousClass($httpClient)
+    private function createAnonymousClass($httpClient): HttpService
     {
         return new class($httpClient) extends HttpService {
             public function getExchangeRate(ExchangeRateQuery $exchangeQuery): ExchangeRate

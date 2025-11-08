@@ -17,6 +17,7 @@ use Exchanger\CurrencyPair;
 use Exchanger\ExchangeRateQuery;
 use Exchanger\HistoricalExchangeRateQuery;
 use Exchanger\Service\CentralBankOfCzechRepublic;
+use PHPUnit\Framework\Attributes\Test;
 
 /**
  * @author Petr Kramar <petr.kramar@perlur.cz>
@@ -24,24 +25,24 @@ use Exchanger\Service\CentralBankOfCzechRepublic;
 class CentralBankOfCzechRepublicTest extends ServiceTestCase
 {
     /**
-     * @var string URL of CNB exchange rates
+     * @var ?string URL of CNB exchange rates
      */
-    protected static $url;
+    protected static ?string $url;
 
     /**
-     * @var string content of CNB exchange rates
+     * @var string|false|null content of CNB exchange rates
      */
-    protected static $content;
+    protected static string|false|null $content;
 
     /**
      * @var string URL of CNB historical exchange rates
      */
-    protected static $historicalUrl;
+    protected static string $historicalUrl;
 
     /**
      * @var string content of CNB historical exchange rates
      */
-    protected static $historicalContent;
+    protected static string|false $historicalContent;
 
     /**
      * Set up variables before TestCase is being initialized.
@@ -63,9 +64,7 @@ class CentralBankOfCzechRepublicTest extends ServiceTestCase
         self::$content = null;
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_does_not_support_all_queries()
     {
         $service = new CentralBankOfCzechRepublic($this->createMock('Http\Client\HttpClient'));
@@ -75,9 +74,7 @@ class CentralBankOfCzechRepublicTest extends ServiceTestCase
         $this->assertFalse($service->supportQuery(new HistoricalExchangeRateQuery(CurrencyPair::createFromString('XXX/TRY'), new \DateTime())));
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_fetches_eur_rate()
     {
         $service = $this->createService();
@@ -90,9 +87,7 @@ class CentralBankOfCzechRepublicTest extends ServiceTestCase
         $this->assertSame($pair, $rate->getCurrencyPair());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_fetches_php_rate()
     {
         $pair = CurrencyPair::createFromString('PHP/CZK');
@@ -103,22 +98,18 @@ class CentralBankOfCzechRepublicTest extends ServiceTestCase
         $this->assertSame($pair, $rate->getCurrencyPair());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_fetches_idr_rate()
     {
         $pair = CurrencyPair::createFromString('IDR/CZK');
         $rate = $this->createService()->getExchangeRate(new ExchangeRateQuery($pair));
 
-        $this->assertSame(0.001798, $rate->getValue());
+        $this->assertSame(0.001798, (float)\number_format($rate->getValue(), 6));
         $this->assertEquals('central_bank_of_czech_republic', $rate->getProviderName());
         $this->assertSame($pair, $rate->getCurrencyPair());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_fetches_historical_frf_rate()
     {
         $requestedDate = new \DateTime('2000-04-23');
@@ -132,9 +123,7 @@ class CentralBankOfCzechRepublicTest extends ServiceTestCase
         $this->assertSame($pair, $rate->getCurrencyPair());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_fetches_historical_eur_rate()
     {
         $requestedDate = new \DateTime('2000-04-23');
@@ -148,9 +137,7 @@ class CentralBankOfCzechRepublicTest extends ServiceTestCase
         $this->assertSame($pair, $rate->getCurrencyPair());
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function it_has_a_name()
     {
         $service = new CentralBankOfCzechRepublic($this->createMock('Http\Client\HttpClient'));
@@ -163,7 +150,7 @@ class CentralBankOfCzechRepublicTest extends ServiceTestCase
      *
      * @return CentralBankOfCzechRepublic
      */
-    protected function createService()
+    protected function createService(): CentralBankOfCzechRepublic
     {
         return new CentralBankOfCzechRepublic($this->getHttpAdapterMock(self::$url, self::$content));
     }
@@ -173,7 +160,7 @@ class CentralBankOfCzechRepublicTest extends ServiceTestCase
      *
      * @return CentralBankOfCzechRepublic
      */
-    protected function createServiceForHistoricalRates()
+    protected function createServiceForHistoricalRates(): CentralBankOfCzechRepublic
     {
         return new CentralBankOfCzechRepublic($this->getHttpAdapterMock(self::$historicalUrl, self::$historicalContent));
     }

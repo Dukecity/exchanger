@@ -19,12 +19,14 @@ use Exchanger\ExchangeRateQuery;
 use Exchanger\HistoricalExchangeRateQuery;
 use Exchanger\CurrencyPair;
 use Exchanger\Service\NationalBankOfRepublicBelarus;
+use PHPUnit\Framework\Attributes\Test;
 
 class NationalBankOfRepublicBelarusTest extends ServiceTestCase
 {
     /**
      * @test
      */
+    #[Test]
     public function it_does_not_support_all_queries()
     {
         $service = new NationalBankOfRepublicBelarus($this->createMock('Http\Client\HttpClient'));

@@ -21,6 +21,7 @@ use Exchanger\ExchangeRateQuery;
 use Exchanger\CurrencyPair;
 use Exchanger\Service\Chain;
 use Exchanger\Service\PhpArray;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class ChainTest extends TestCase
@@ -28,6 +29,7 @@ class ChainTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_does_not_support_all_queries()
     {
         // Supported
@@ -124,6 +126,7 @@ class ChainTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_throws_an_exception_when_all_providers_fail()
     {
         $exception = new Exception('Unsupported currency pair.');
@@ -168,6 +171,7 @@ class ChainTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_has_a_name()
     {
         $service = new Chain();
@@ -178,6 +182,7 @@ class ChainTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_convert_multiple_times()
     {
         $generator = function (): \Generator {

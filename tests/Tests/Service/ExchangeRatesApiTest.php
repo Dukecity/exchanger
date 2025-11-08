@@ -19,6 +19,7 @@ use Exchanger\Exception\UnsupportedCurrencyPairException;
 use Exchanger\ExchangeRateQuery;
 use Exchanger\HistoricalExchangeRateQuery;
 use Exchanger\Service\ExchangeRatesApi;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * @author Arjan Westdorp <arjanwestdorp@gmail.com>
@@ -62,8 +63,8 @@ class ExchangeRatesApiTest extends ServiceTestCase
 
     /**
      * @test
-     * @dataProvider unsupportedCurrencyPairResponsesProvider
      */
+    #[DataProvider('unsupportedCurrencyPairResponsesProvider')]
     public function it_throws_An_unsupported_currency_pair_exception(
         string $contentPath,
         string $uri,
@@ -91,7 +92,7 @@ class ExchangeRatesApiTest extends ServiceTestCase
         $service->getExchangeRate($query);
     }
 
-    public function unsupportedCurrencyPairResponsesProvider(): array
+    public static function unsupportedCurrencyPairResponsesProvider(): array
     {
         $dir = __DIR__.'/../../Fixtures/Service/ExchangeRatesApi/';
 
@@ -122,9 +123,7 @@ class ExchangeRatesApiTest extends ServiceTestCase
         ];
     }
 
-    /**
-     * @dataProvider errorResponsesProvider
-     */
+    #[DataProvider('errorResponsesProvider')]
     public function it_throws_an_exception_with_error_response(
         string $contentPath,
         string $uri,
@@ -134,7 +133,8 @@ class ExchangeRatesApiTest extends ServiceTestCase
         string $message,
         bool $historical = false,
         string $dateStr = '2020-04-15'
-    ) {
+    ): void
+    {
         $this->expectException(Exception::class);
         $this->expectExceptionMessage($message);
 
@@ -154,7 +154,7 @@ class ExchangeRatesApiTest extends ServiceTestCase
         $service->getExchangeRate($query);
     }
 
-    public function errorResponsesProvider(): array
+    public static function errorResponsesProvider(): array
     {
         $dir = __DIR__.'/../../Fixtures/Service/ExchangeRatesApi/';
 

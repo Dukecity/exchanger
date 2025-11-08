@@ -20,11 +20,6 @@ namespace Exchanger\Contract;
  */
 interface ExchangeRateQuery
 {
-    /**
-     * Gets the currency pair.
-     *
-     * @return CurrencyPair
-     */
     public function getCurrencyPair(): CurrencyPair;
 
     /**

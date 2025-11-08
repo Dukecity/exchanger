@@ -15,13 +15,12 @@ namespace Exchanger\Tests;
 
 use Exchanger\CurrencyPair;
 use Exchanger\HistoricalExchangeRateQuery;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class HistoricalExchangeRateQueryTest extends TestCase
 {
-    /**
-     * @test
-     */
+    #[Test]
     public function it_serializes()
     {
         $firstQuery = new HistoricalExchangeRateQuery(
